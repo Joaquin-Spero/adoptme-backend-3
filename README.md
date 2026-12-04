@@ -1,12 +1,12 @@
-﻿# AdoptMe API - Backend III
+# AdoptMe API - Backend III
 
-Proyecto final de Backend III: API de adopcion de mascotas desarrollada con Express y MongoDB, documentada con Swagger, testeada con Mocha/Chai/Supertest y dockerizada.
+Proyecto final de Backend III: API de adopción de mascotas desarrollada con Express y MongoDB, documentada con Swagger, testeada con Mocha/Chai/Supertest y dockerizada.
 
 ## Repositorio
 
 `https://github.com/Joaquin-Spero/adoptme-backend-3`
 
-## Imagen publica en Docker Hub
+## Imagen pública en Docker Hub
 
 `https://hub.docker.com/r/sperojoaquin/adoptme-backend-3`
 
@@ -16,9 +16,9 @@ Imagen:
 docker pull sperojoaquin/adoptme-backend-3:latest
 ```
 
-La imagen es publica y se puede descargar sin autenticacion.
+La imagen es pública y se puede descargar sin autenticación.
 
-## Tecnologias
+## Tecnologías
 
 - Node.js 24
 - Express 4
@@ -39,11 +39,11 @@ La imagen es publica y se puede descargar sin autenticacion.
 
 Copiar `.env.example` a `.env` y completar:
 
-| Variable | Descripcion | Ejemplo |
+| Variable | Descripción | Ejemplo |
 |---|---|---|
 | `PORT` | Puerto HTTP de la API | `8080` |
-| `MONGO_URI` | Cadena de conexion a MongoDB | `mongodb://localhost:27018/AdoptMe` |
-| `MODE` | Modo de la aplicacion (`dev`, `test`, `prod`) | `dev` |
+| `MONGO_URI` | Cadena de conexión a MongoDB | `mongodb://localhost:27018/AdoptMe` |
+| `MODE` | Modo de la aplicación (`dev`, `test`, `prod`) | `dev` |
 | `JWT_SECRET` | Secreto para firmar los JWT | `un-secreto-largo-y-aleatorio` |
 
 El archivo `.env` **no se sube al repositorio**. Solo se versiona `.env.example`.
@@ -84,7 +84,7 @@ docker run --rm -p 8080:8080 \
   sperojoaquin/adoptme-backend-3:latest
 ```
 
-Si MongoDB tambien corre en Docker, usar una red compartida o el `docker-compose.yml` del proyecto.
+Si MongoDB también corre en Docker, usar una red compartida o el `docker-compose.yml` del proyecto.
 
 ## Construir la imagen localmente
 
@@ -119,7 +119,7 @@ npm run start:dev
 
 ## Tests
 
-Los tests usan Mocha, Chai y Supertest. La base de test se limpia automaticamente y debe contener `test` en el nombre. Si no existe `.env.test`, se usa el `MONGO_URI` de `.env` agregando el sufijo `_test` al nombre de la base.
+Los tests usan Mocha, Chai y Supertest. La base de test se limpia automáticamente y debe contener `test` en el nombre. Si no existe `.env.test`, se usa el `MONGO_URI` de `.env` agregando el sufijo `_test` al nombre de la base.
 
 1. Levantar MongoDB:
 
@@ -133,7 +133,7 @@ docker compose up -d mongo
 npm test
 ```
 
-3. Ejecutar solo unitarios o integracion:
+3. Ejecutar solo unitarios o integración:
 
 ```bash
 npm run test:unit
@@ -149,21 +149,21 @@ npm run test:coverage
 Tests incluidos:
 
 - Unitarios: utilidades bcrypt y DAO de usuarios.
-- Integracion: `pets.router.js`, `sessions.router.js`, `mocks.router.js` y todos los endpoints de `adoption.router.js`.
+- Integración: `pets.router.js`, `sessions.router.js`, `mocks.router.js` y todos los endpoints de `adoption.router.js`.
 
 ## Swagger
 
-Documentacion interactiva:
+Documentación interactiva:
 
 ```text
 http://localhost:8080/api/docs
 ```
 
-Incluye el modulo completo de Users: listar, obtener por ID, actualizar y eliminar, con esquemas, request bodies y respuestas de exito y error.
+Incluye el módulo completo de Users: listar, obtener por ID, actualizar y eliminar, con esquemas, request bodies y respuestas de éxito y error.
 
 ## Endpoints principales
 
-| Metodo | Ruta | Descripcion |
+| Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/api/users` | Lista usuarios |
 | GET | `/api/users/:uid` | Obtiene un usuario |
@@ -175,22 +175,22 @@ Incluye el modulo completo de Users: listar, obtener por ID, actualizar y elimin
 | PUT | `/api/pets/:pid` | Actualiza una mascota |
 | DELETE | `/api/pets/:pid` | Elimina una mascota |
 | GET | `/api/adoptions` | Lista adopciones |
-| GET | `/api/adoptions/:aid` | Obtiene una adopcion |
-| POST | `/api/adoptions/:uid/:pid` | Crea una adopcion |
+| GET | `/api/adoptions/:aid` | Obtiene una adopción |
+| POST | `/api/adoptions/:uid/:pid` | Crea una adopción |
 | POST | `/api/sessions/register` | Registra un usuario |
-| POST | `/api/sessions/login` | Inicia sesion |
+| POST | `/api/sessions/login` | Inicia sesión |
 | GET | `/api/sessions/current` | Usuario autenticado por cookie |
 
-### Endpoints de mocks (Entrega NÂ°1)
+### Endpoints de mocks (Entrega N°1)
 
-| Metodo | Ruta | Descripcion |
+| Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/api/mocks/mockingpets` | Genera 50 mascotas por defecto (`?quantity=N` opcional) |
 | GET | `/api/mocks/mockingusers` | Genera 50 usuarios por defecto con password `coder123` hasheada |
 | POST | `/api/mocks/generateData` | Inserta en MongoDB `{ "users": N, "pets": M }` |
 | GET | `/api/mocks/mock-user` | Genera un usuario mock individual |
 
-`/api/mocks` funciona tambien en modo `prod` y dentro del contenedor Docker.
+`/api/mocks` funciona también en modo `prod` y dentro del contenedor Docker.
 
 ## Estructura del proyecto
 
@@ -210,7 +210,7 @@ src/
   services/        # instancias de servicios
   utils/           # bcrypt, logger, validadores, uploader
 test/
-  helpers/         # conexion a DB de test y servidor
+  helpers/         # conexión a DB de test y servidor
   integration/     # tests funcionales por router
   unit/            # tests unitarios
 ```
@@ -226,4 +226,3 @@ test/
 ## Autor
 
 Joaquin Spero - Backend III - Coderhouse
-
