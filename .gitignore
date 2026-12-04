@@ -1,0 +1,17 @@
+node_modules/
+coverage/
+.env
+.env.*
+!.env.example
+
+*.log
+errors.log
+src/errors/errors.log
+
+registro-usuarios.json
+resultados*.json
+users-concurrency.json
+
+.DS_Store
+.vscode/
+.idea/

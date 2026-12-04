@@ -1,0 +1,217 @@
+paths:
+  /api/users:
+    get:
+      summary: Obtiene todos los usuarios
+      description: Devuelve la lista completa de usuarios registrados. No incluye la password.
+      tags:
+        - Users
+      responses:
+        '200':
+          description: Usuarios obtenidos correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/users/{userId}:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    get:
+      summary: Obtiene un usuario por su ID
+      tags:
+        - Users
+      responses:
+        '200':
+          description: Usuario obtenido correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          description: ID de usuario invalido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: El usuario no existe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      summary: Actualiza un usuario por su ID
+      tags:
+        - Users
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateUser'
+      responses:
+        '200':
+          description: Usuario actualizado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          description: ID de usuario invalido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: El usuario no existe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      summary: Elimina un usuario por su ID
+      tags:
+        - Users
+      responses:
+        '200':
+          description: Usuario eliminado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: ID de usuario invalido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: El usuario no existe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  parameters:
+    UserId:
+      in: path
+      name: userId
+      required: true
+      description: ID de MongoDB del usuario (24 caracteres hexadecimales)
+      schema:
+        type: string
+        pattern: '^[a-fA-F0-9]{24}$'
+        example: '6ac4d51866d5c55f24563a3e'
+
+  schemas:
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: '6ac4d51866d5c55f24563a3e'
+        first_name:
+          type: string
+          example: Eduardo
+        last_name:
+          type: string
+          example: Rojas
+        email:
+          type: string
+          format: email
+          example: erojas@mail.com
+        role:
+          type: string
+          enum: [user, admin]
+          example: user
+        pets:
+          type: array
+          items:
+            type: object
+            properties:
+              _id:
+                type: string
+                example: '7bc5e62977e6d66a35674b4f'
+      required:
+        - _id
+        - first_name
+        - last_name
+        - email
+        - role
+        - pets
+
+    UserListResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: success
+        payload:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+
+    UserResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: success
+        payload:
+          $ref: '#/components/schemas/User'
+
+    SuccessResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: success
+        message:
+          type: string
+          example: User deleted
+
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: error
+        error:
+          type: string
+          example: User not found
+
+  requestBodies:
+    UpdateUser:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              first_name:
+                type: string
+                example: Eduardo
+              last_name:
+                type: string
+                example: Rojas
+              email:
+                type: string
+                format: email
+                example: erojas@mail.com
+              role:
+                type: string
+                enum: [user, admin]
+                example: user
+              pets:
+                type: array
+                items:
+                  type: string
+          example:
+            first_name: Eduardo
+            last_name: Rojas
+            email: erojas@mail.com
+            role: user
+            pets: []
