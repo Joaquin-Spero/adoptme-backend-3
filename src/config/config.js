@@ -10,7 +10,8 @@ const nodeEnv = process.env.NODE_ENV || 'development';
 // Base comun para todos los entornos. En test, .env.test puede sobrescribirla.
 dotenv.config({ path: path.join(rootDir, '.env'), quiet: true });
 if (nodeEnv === 'test') {
-  dotenv.config({ path: path.join(rootDir, '.env.test'), quiet: true });
+  // En test, .env.test tiene prioridad sobre .env.
+  dotenv.config({ path: path.join(rootDir, '.env.test'), quiet: true, override: true });
 }
 
 const required = (name) => {
