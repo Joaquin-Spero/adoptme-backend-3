@@ -119,7 +119,7 @@ npm run start:dev
 
 ## Tests
 
-Los tests usan Mocha, Chai y Supertest. La base de test se limpia automaticamente y debe contener `test` en el nombre.
+Los tests usan Mocha, Chai y Supertest. La base de test se limpia automaticamente y debe contener `test` en el nombre. Si no existe `.env.test`, se usa el `MONGO_URI` de `.env` agregando el sufijo `_test` al nombre de la base.
 
 1. Levantar MongoDB:
 
