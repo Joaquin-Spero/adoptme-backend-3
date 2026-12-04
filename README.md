@@ -1,18 +1,22 @@
-# AdoptMe API - Backend III
+﻿# AdoptMe API - Backend III
 
 Proyecto final de Backend III: API de adopcion de mascotas desarrollada con Express y MongoDB, documentada con Swagger, testeada con Mocha/Chai/Supertest y dockerizada.
 
+## Repositorio
+
+`https://github.com/Joaquin-Spero/adoptme-backend-3`
+
 ## Imagen publica en Docker Hub
 
-`https://hub.docker.com/r/DOCKERHUB_USER/adoptme-backend-3`
+`https://hub.docker.com/r/sperojoaquin/adoptme-backend-3`
 
 Imagen:
 
 ```bash
-docker pull DOCKERHUB_USER/adoptme-backend-3:latest
+docker pull sperojoaquin/adoptme-backend-3:latest
 ```
 
-> Reemplazar `DOCKERHUB_USER` por el usuario real de Docker Hub.
+La imagen es publica y se puede descargar sin autenticacion.
 
 ## Tecnologias
 
@@ -77,7 +81,7 @@ docker compose down -v
 docker run --rm -p 8080:8080 \
   -e MONGO_URI="mongodb://host.docker.internal:27018/AdoptMe" \
   -e JWT_SECRET="un-secreto-largo-y-aleatorio" \
-  DOCKERHUB_USER/adoptme-backend-3:latest
+  sperojoaquin/adoptme-backend-3:latest
 ```
 
 Si MongoDB tambien corre en Docker, usar una red compartida o el `docker-compose.yml` del proyecto.
@@ -85,11 +89,11 @@ Si MongoDB tambien corre en Docker, usar una red compartida o el `docker-compose
 ## Construir la imagen localmente
 
 ```bash
-docker build -t DOCKERHUB_USER/adoptme-backend-3:latest .
+docker build -t sperojoaquin/adoptme-backend-3:latest .
 docker run --rm -p 8080:8080 \
   -e MONGO_URI="mongodb://host.docker.internal:27018/AdoptMe" \
   -e JWT_SECRET="un-secreto-largo-y-aleatorio" \
-  DOCKERHUB_USER/adoptme-backend-3:latest
+  sperojoaquin/adoptme-backend-3:latest
 ```
 
 ## Ejecutar sin Docker
@@ -177,7 +181,7 @@ Incluye el modulo completo de Users: listar, obtener por ID, actualizar y elimin
 | POST | `/api/sessions/login` | Inicia sesion |
 | GET | `/api/sessions/current` | Usuario autenticado por cookie |
 
-### Endpoints de mocks (Entrega N°1)
+### Endpoints de mocks (Entrega NÂ°1)
 
 | Metodo | Ruta | Descripcion |
 |---|---|---|
@@ -222,3 +226,4 @@ test/
 ## Autor
 
 Joaquin Spero - Backend III - Coderhouse
+
